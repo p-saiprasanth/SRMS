@@ -1,40 +1,31 @@
-# Student Record Management System (C)
+# Student Record Management System
 
-An educational command-line student record management prototype that demonstrates basic C programming, file handling and role-based menus.
+A C-based command-line application for managing student records, demonstrating file handling, CRUD operations and role-based access.
 
 ## Features
 
-- Login using a local text file with username, password and role.
-- Admin: add, display, search, update and delete student records.
-- Staff: add, display, search and update records.
-- Guest: display and search records.
-- Records stored in a local text file; search and updates use student roll numbers.
+- Admin, staff and guest roles with distinct permissions.
+- Add, search, display, update and delete records by roll number.
+- Input validation, duplicate detection and safe file replacement.
+- Local file-based record persistence.
 
-| File | Purpose |
-| --- | --- |
-| `main.c` | Login, menu logic, record operations and file I/O |
-| `students.txt` | Local records in the format roll, single-word name, marks |
-| `credentials.txt` | Local development credentials in the format username, password, role |
+## Tech Stack
 
-## Build and run
+C11 · GCC · Text-file storage
 
-Use GCC or another C compiler. In a local test directory, create disposable fictional credentials and student records; never use real student data.
+## Getting Started
 
 ```bash
 gcc -std=c11 -Wall -Wextra main.c -o srms
 ./srms
 ```
 
-On Windows, run `srms.exe` after compiling. The program expects its data files in the working directory.
+Use a disposable local test directory with fictional `credentials.txt` (username, password, role) and `students.txt` (roll number, single-word name, marks). Windows users can run `srms.exe`.
 
-## Verification and limitations
-
-This version handles invalid and overlong input, requires valid roles and positive roll numbers, rejects duplicate roll numbers and marks outside 0–100, and checks file I/O before replacing a record file. If replacement fails, the original file or a backup is retained. The program is still a classroom prototype: credentials remain plaintext in a local test file, names are single words, and the program should not be used with real student data or exposed credentials.
-
-Run the isolated regression tests (Python 3 and GCC):
+## Testing
 
 ```bash
 python tests/test_cli.py -v
 ```
 
-The test suite compiles the C11 source with warnings treated as errors, then exercises record creation, lookup, update, deletion, invalid input, role restrictions and duplicate/failed-update handling in fresh temporary directories. It does not use tracked credentials or student files.
+Regression tests passed for CRUD operations, role permissions and invalid input. Credentials are plaintext in this academic prototype; use synthetic data only.
