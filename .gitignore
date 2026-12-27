@@ -1,0 +1,12 @@
+# Local build artifacts
+*.exe
+*.o
+*.obj
+*.out
+*.pdb
+.DS_Store
+
+# Local-only records and credentials
+credentials.txt
+students.txt
+temp.txt
