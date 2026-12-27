@@ -29,4 +29,12 @@ On Windows, run `srms.exe` after compiling. The program expects its data files i
 
 ## Verification and limitations
 
-Compiled successfully with GCC using C11. A smoke test using fictional records verified login, listing and roll-number lookup. This is a classroom prototype, not a secure production student database: credentials are stored as plaintext, input validation and file error handling need improvement, and names are single words. Replace plaintext credentials with properly hashed passwords and keep real student data outside source control before any production use.
+This version handles invalid and overlong input, requires valid roles and positive roll numbers, rejects duplicate roll numbers and marks outside 0–100, and checks file I/O before replacing a record file. If replacement fails, the original file or a backup is retained. The program is still a classroom prototype: credentials remain plaintext in a local test file, names are single words, and the program should not be used with real student data or exposed credentials.
+
+Run the isolated regression tests (Python 3 and GCC):
+
+```bash
+python tests/test_cli.py -v
+```
+
+The test suite compiles the C11 source with warnings treated as errors, then exercises record creation, lookup, update, deletion, invalid input, role restrictions and duplicate/failed-update handling in fresh temporary directories. It does not use tracked credentials or student files.
